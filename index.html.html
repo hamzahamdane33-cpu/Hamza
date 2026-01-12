@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hamza Hamdane - Ingénieur Supply Chain</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a1f35;
+            --secondary: #2d3548;
+            --accent: #d4a574;
+            --accent-secondary: #b8935f;
+            --blue-industrial: #60a5fa;
+            --text-primary: #ffffff;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --card-bg: #242b3d;
+            --border: #3d4a5f;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            position: relative;
+        }
+
+        /* Animated Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(135deg, rgba(96, 165, 250, 0.02) 0%, rgba(212, 165, 116, 0.02) 100%),
+                repeating-linear-gradient(
+                    45deg,
+                    transparent,
+                    transparent 35px,
+                    rgba(212, 165, 116, 0.02) 35px,
+                    rgba(212, 165, 116, 0.02) 70px
+                );
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Moving Logistics Icons */
+        .logistics-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .supply-icon {
+            position: absolute;
+            opacity: 0.06;
+            animation: float-logistics 30s infinite linear;
+        }
+
+        .supply-icon:nth-child(1) {
+            left: 10%;
+            top: 20%;
+            animation-duration: 25s;
+            animation-delay: 0s;
+        }
+
+        .supply-icon:nth-child(2) {
+            left: 70%;
+            top: 10%;
+            animation-duration: 35s;
+            animation-delay: -5s;
+        }
+
+        .supply-icon:nth-child(3) {
+            left: 30%;
+            top: 60%;
+            animation-duration: 40s;
+            animation-delay: -10s;
+        }
+
+        .supply-icon:nth-child(4) {
+            left: 80%;
+            top: 70%;
+            animation-duration: 30s;
+            animation-delay: -15s;
+        }
+
+        .supply-icon:nth-child(5) {
+            left: 50%;
+            top: 40%;
+            animation-duration: 45s;
+            animation-delay: -20s;
+        }
+
+        .supply-icon:nth-child(6) {
+            left: 20%;
+            top: 80%;
+            animation-duration: 35s;
+            animation-delay: -8s;
+        }
+
+        @keyframes float-logistics {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(100px, -100px) rotate(90deg);
+            }
+            50% {
+                transform: translate(200px, 50px) rotate(180deg);
+            }
+            75% {
+                transform: translate(100px, 150px) rotate(270deg);
+            }
+            100% {
+                transform: translate(0, 0) rotate(360deg);
+            }
+        }
+
+        /* Animated Grid Pattern */
+        .grid-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(212, 165, 116, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(212, 165, 116, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+            animation: grid-move 20s linear infinite;
+        }
+
+        @keyframes grid-move {
+            0% {
+                background-position: 0 0, 0 0;
+            }
+            100% {
+                background-position: 50px 50px, 50px 50px;
+            }
+        }
+
+        /* Flowing Lines */
+        .flow-lines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .flow-line {
+            position: absolute;
+            width: 2px;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+            opacity: 0.15;
+            animation: flow-down 15s infinite linear;
+        }
+
+        .flow-line:nth-child(1) { left: 15%; animation-delay: 0s; }
+        .flow-line:nth-child(2) { left: 35%; animation-delay: -3s; }
+        .flow-line:nth-child(3) { left: 55%; animation-delay: -6s; }
+        .flow-line:nth-child(4) { left: 75%; animation-delay: -9s; }
+        .flow-line:nth-child(5) { left: 90%; animation-delay: -12s; }
+
+        @keyframes flow-down {
+            0% {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.15;
+            }
+            100% {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+
+        /* Particle Network */
+        .particle-network {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .network-dot {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 50%;
+            opacity: 0.4;
+            animation: pulse-dot 3s infinite ease-in-out;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { 
+                transform: scale(1);
+                opacity: 0.4;
+            }
+            50% { 
+                transform: scale(1.5);
+                opacity: 0.7;
+            }
+        }
+
+        /* Wave Background */
+        .wave-bg {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.05;
+        }
+
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            animation: wave-move 15s infinite linear;
+        }
+
+        .wave:nth-child(2) {
+            animation-duration: 20s;
+            animation-delay: -5s;
+            opacity: 0.5;
+        }
+
+        @keyframes wave-move {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Scroll Reveal Animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 3D Card Effect */
+        .card-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .card-3d:hover {
+            transform: perspective(1000px) rotateX(5deg) rotateY(5deg) translateZ(20px);
+        }
+
+        /* Typing Effect */
+        .typing-text {
+            overflow: hidden;
+            border-right: 3px solid var(--accent);
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--accent) }
+        }
+
+        /* Glowing Effect */
+        .glow-effect {
+            position: relative;
+        }
+
+        .glow-effect::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s;
+            z-index: -1;
+            filter: blur(20px);
+        }
+
+        .glow-effect:hover::after {
+            opacity: 0.3;
+        }
+
+        /* Progress Bars for Skills */
+        .skill-progress {
+            width: 100%;
+            height: 6px;
+            background: rgba(212, 165, 116, 0.1);
+            border-radius: 10px;
+            margin-top: 1rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .skill-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+            border-radius: 10px;
+            width: 0;
+            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            100% {
+                left: 100%;
+            }
+        }
+
+        /* Floating Animation for Cards */
+        @keyframes float-card {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .float-animation {
+            animation: float-card 6s ease-in-out infinite;
+        }
+
+        /* Counter Animation */
+        .counter {
+            display: inline-block;
+        }
+
+        /* Parallax Effect */
+        .parallax {
+            transition: transform 0.1s ease-out;
+        }
+
+        /* Ripple Effect on Click */
+        .ripple {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ripple::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(212, 165, 116, 0.5);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .ripple:active::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 25, 47, 0.98);
+            backdrop-filter: blur(15px);
+            z-index: 100;
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--accent);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 3px solid var(--accent);
+            background: linear-gradient(135deg, var(--blue-industrial), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-circle:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .logo-text h2 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+            font-weight: 600;
+            position: relative;
+            padding: 0.5rem 1rem;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a:hover::after {
+            width: 80%;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 2rem 4rem;
+            background: linear-gradient(135deg, rgba(26, 31, 53, 0.95) 0%, rgba(45, 53, 72, 0.9) 100%);
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary), var(--blue-industrial));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: var(--accent);
+            margin-bottom: 2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero-description {
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.3rem 3.5rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            transition: all 0.4s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 30px rgba(212, 165, 116, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(212, 165, 116, 0.4);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 5rem 3rem;
+            position: relative;
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            text-align: center;
+            margin-bottom: 4rem;
+            font-weight: 900;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 150px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+            margin: 1.5rem auto 0;
+            border-radius: 5px;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 6rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, var(--card-bg) 0%, rgba(45, 53, 72, 0.8) 100%);
+            border-radius: 15px;
+            border: 2px solid var(--border);
+            transition: all 0.4s;
+            text-decoration: none;
+            display: block;
+            transform-style: preserve-3d;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px) perspective(1000px) rotateX(5deg);
+            border-color: var(--accent);
+            box-shadow: 0 15px 50px rgba(212, 165, 116, 0.3);
+        }
+
+        .stat-number {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            line-height: 1;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .stat-sublabel {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 3rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent), var(--blue-industrial), transparent);
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 4rem;
+            position: relative;
+            opacity: 0;
+            animation: slideIn 0.8s ease-out forwards;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+        .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes slideIn {
+            to { opacity: 1; }
+        }
+
+        .timeline-content {
+            width: 45%;
+            background: linear-gradient(135deg, var(--card-bg) 0%, rgba(45, 53, 72, 0.9) 100%);
+            padding: 2.5rem;
+            border-radius: 15px;
+            border: 2px solid var(--border);
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 15px 50px rgba(212, 165, 116, 0.25);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 22px;
+            height: 22px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            border-radius: 50%;
+            border: 4px solid var(--primary);
+            box-shadow: 0 0 0 6px var(--border), 0 0 20px rgba(212, 165, 116, 0.4);
+            z-index: 2;
+        }
+
+        .job-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .expand-icon {
+            width: 32px;
+            height: 32px;
+            min-width: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 900;
+            transition: transform 0.4s;
+            box-shadow: 0 4px 15px rgba(212, 165, 116, 0.3);
+        }
+
+        .timeline-content:hover .expand-icon {
+            transform: rotate(90deg) scale(1.2);
+        }
+
+        .company {
+            font-size: 1.1rem;
+            color: var(--blue-industrial);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .period {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-style: italic;
+            font-weight: 600;
+        }
+
+        /* Diverses */
+        .diverses-section {
+            margin-top: 5rem;
+        }
+
+        .diverses-title {
+            font-size: 1.8rem;
+            color: var(--accent);
+            margin-bottom: 2rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .diverses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .diverse-card {
+            background: linear-gradient(135deg, var(--card-bg) 0%, rgba(45, 53, 72, 0.8) 100%);
+            padding: 2.5rem;
+            border-radius: 15px;
+            border: 2px solid var(--border);
+            transition: all 0.4s;
+        }
+
+        .diverse-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(212, 165, 116, 0.25);
+        }
+
+        .diverse-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .diverse-company {
+            color: var(--accent);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .diverse-period {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Skills */
+        .skills-category-section {
+            margin-bottom: 5rem;
+        }
+
+        .category-title {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 3rem;
+            font-weight: 900;
+            padding-left: 2rem;
+            border-left: 5px solid var(--accent);
+            text-transform: uppercase;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .skill-card {
+            background: linear-gradient(135deg, var(--card-bg) 0%, rgba(45, 53, 72, 0.9) 100%);
+            padding: 3rem;
+            border-radius: 15px;
+            border: 2px solid var(--border);
+            transition: all 0.4s;
+            position: relative;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--accent);
+            box-shadow: 0 15px 50px rgba(212, 165, 116, 0.3);
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top right, var(--accent), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s;
+            border-radius: 15px;
+            pointer-events: none;
+        }
+
+        .skill-card:hover::before {
+            opacity: 0.1;
+        }
+
+        .skill-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .skill-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.8rem;
+            color: var(--text-primary);
+            font-weight: 800;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .tag {
+            padding: 0.6rem 1.2rem;
+            background: rgba(212, 165, 116, 0.12);
+            border: 2px solid var(--accent);
+            border-radius: 25px;
+            font-size: 0.9rem;
+            color: var(--accent);
+            transition: all 0.3s;
+            font-weight: 700;
+        }
+
+        .tag:hover {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(212, 165, 116, 0.3);
+        }
+
+        /* Contact */
+        .contact-section {
+            text-align: center;
+            padding: 5rem 3rem;
+            background: linear-gradient(135deg, var(--card-bg) 0%, rgba(45, 53, 72, 0.9) 100%);
+            border-radius: 20px;
+            margin: 5rem 0;
+            border: 2px solid var(--accent);
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-btn {
+            padding: 1.3rem 3rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            border: none;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            box-shadow: 0 8px 25px rgba(212, 165, 116, 0.3);
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 35px rgba(212, 165, 116, 0.4);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, var(--card-bg) 0%, rgba(45, 53, 72, 0.95) 100%);
+            padding: 3.5rem;
+            border-radius: 20px;
+            max-width: 750px;
+            width: 90%;
+            border: 3px solid var(--accent);
+            animation: modalSlide 0.4s;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(212, 165, 116, 0.3);
+        }
+
+        @keyframes modalSlide {
+            from {
+                transform: translateY(-50px) scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .close-modal {
+            float: right;
+            font-size: 3rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: all 0.3s;
+            line-height: 1;
+            font-weight: 700;
+        }
+
+        .close-modal:hover {
+            color: var(--accent);
+            transform: rotate(90deg) scale(1.2);
+        }
+
+        .modal h2 {
+            margin-bottom: 1rem;
+            color: var(--accent);
+            font-size: 2rem;
+            font-weight: 900;
+        }
+
+        .modal-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-style: italic;
+            font-weight: 600;
+        }
+
+        .modal ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .modal li {
+            padding: 1.2rem 0;
+            padding-left: 2rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+            position: relative;
+            line-height: 1.7;
+        }
+
+        .modal li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-size: 1.5rem;
+            font-weight: 900;
+        }
+
+        .modal li:last-child {
+            border-bottom: none;
+        }
+
+        /* Form */
+        #contactForm input,
+        #contactForm textarea {
+            width: 100%;
+            padding: 1rem;
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+
+        #contactForm input:focus,
+        #contactForm textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        #contactForm textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .nav-links {
+                gap: 1.5rem;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                flex-direction: column !important;
+            }
+
+            .timeline-content {
+                width: 100%;
+                margin-left: 50px;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .logo-text {
+                display: none;
+            }
+
+            .logo-circle {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+
+            .nav-links {
+                gap: 0.5rem;
+            }
+
+            .nav-links a {
+                padding: 0.4rem 0.6rem;
+                font-size: 0.8rem;
+            }
+
+            .stats-grid,
+            .skills-grid,
+            .diverses-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background Elements -->
+    <div class="grid-pattern"></div>
+    <div class="flow-lines">
+        <div class="flow-line"></div>
+        <div class="flow-line"></div>
+        <div class="flow-line"></div>
+        <div class="flow-line"></div>
+        <div class="flow-line"></div>
+    </div>
+    <div class="wave-bg">
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+    <div class="particle-network" id="particleNetwork"></div>
+    <div class="logistics-bg" id="logisticsBg"></div>
+
+    <nav>
+        <div class="nav-container">
+            <div class="logo-section">
+                <div class="logo-circle">HH</div>
+                <div class="logo-text">
+                    <h2>Hamza HAMDANE</h2>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#hero">Accueil</a></li>
+                <li><a href="#experience">Expérience</a></li>
+                <li><a href="#skills">Compétences</a></li>
+                <li><a href="#certifications">Certifications</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h1>Hamza Hamdane</h1>
+            <p class="hero-subtitle">Ingénieur Projet Supply Chain Industriel</p>
+            <p class="hero-description">Transformer les défis logistiques en opportunités de performance grâce à la data, l'innovation et l'excellence opérationnelle</p>
+            <a href="#experience" class="cta-button">Découvrir mon parcours</a>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number"><span class="counter">+2</span></div>
+                <div class="stat-label">Années d'expérience</div>
+                <div class="stat-sublabel">Méthodes industrielles / Ingénierie Supply Chain</div>
+            </div>
+            <a href="https://formations.univ-lorraine.fr/fr/diplomes-et-formations/bac4-bac5/master/3894-master-genie-industriel-pt-optimisation-et-pilotage-des-systemes-industriels-opsi.html" target="_blank" class="stat-card">
+                <div class="stat-number">🎓</div>
+                <div class="stat-label">Master Génie des Systèmes Industriels</div>
+                <div class="stat-sublabel">Université de Lorraine • 2021-2023</div>
+            </a>
+            <a href="https://www.eslsca.fr/mba/logistique-et-management-de-la-supply-chain" target="_blank" class="stat-card">
+                <div class="stat-number">🎓</div>
+                <div class="stat-label">MBA Logistique & Management Supply Chain</div>
+                <div class="stat-sublabel">ESLSCA Business School Paris • 2023-2025</div>
+            </a>
+        </div>
+
+        <section id="experience">
+            <h2 class="section-title">Parcours Professionnel</h2>
+            <div class="timeline">
+                <div class="timeline-item" onclick="openModal('renault')">
+                    <div class="timeline-content">
+                        <div class="job-title">
+                            <span>Ingénieur Projet Distribution</span>
+                            <span class="expand-icon">+</span>
+                        </div>
+                        <div class="company">Renault Group</div>
+                        <div class="period">Oct 2023 – Oct 2025</div>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+
+                <div class="timeline-item" onclick="openModal('sovab')">
+                    <div class="timeline-content">
+                        <div class="job-title">
+                            <span>Ingénieur Industrialisation</span>
+                            <span class="expand-icon">+</span>
+                        </div>
+                        <div class="company">Renault SOVAB</div>
+                        <div class="period">Mars – Août 2023</div>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+
+                <div class="timeline-item" onclick="openModal('lesaffre')">
+                    <div class="timeline-content">
+                        <div class="job-title">
+                            <span>Performance Énergétique</span>
+                            <span class="expand-icon">+</span>
+                        </div>
+                        <div class="company">Lesaffre</div>
+                        <div class="period">Avril – Juin 2021</div>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+            </div>
+
+            <div class="diverses-section">
+                <h3 class="diverses-title">Expériences Diverses</h3>
+                <div class="diverses-grid">
+                    <div class="diverse-card">
+                        <div class="diverse-title">Agent Exploit Logistique</div>
+                        <div class="diverse-company">Amazon</div>
+                        <div class="diverse-period">Augny, France • Nov 2021 - Mars 2022</div>
+                    </div>
+                    <div class="diverse-card">
+                        <div class="diverse-title">Chauffeur Livreur Colis</div>
+                        <div class="diverse-company">IDEE-AL-TRANSPORT</div>
+                        <div class="diverse-period">Marly, France • Août 2022</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2 class="section-title">Compétences Techniques</h2>
+            
+            <div class="skills-category-section">
+                <h3 class="category-title">💼 Supply Chain & Logistique</h3>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <div class="skill-icon">🎯</div>
+                        <h3>Pilotage Supply Chain</h3>
+                        <div class="skill-tags">
+                            <span class="tag">S&OP / PIC</span>
+                            <span class="tag">PDP</span>
+                            <span class="tag">MRP</span>
+                            <span class="tag">VSM</span>
+                            <span class="tag">SIPOC</span>
+                            <span class="tag">Gestion capacités</span>
+                            <span class="tag">Cartographie</span>
+                            <span class="tag">Export / Import</span>
+                            <span class="tag">Incoterms</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">📦</div>
+                        <h3>Production & Logistique</h3>
+                        <div class="skill-tags">
+                            <span class="tag">Planification</span>
+                            <span class="tag">Gestion flux</span>
+                            <span class="tag">Stocks</span>
+                            <span class="tag">Approvisionnement</span>
+                            <span class="tag">Transport</span>
+                            <span class="tag">Distribution</span>
+                            <span class="tag">Packaging</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">⚙️</div>
+                        <h3>Systèmes d'Information</h3>
+                        <div class="skill-tags">
+                            <span class="tag">ERP</span>
+                            <span class="tag">WMS</span>
+                            <span class="tag">TMS</span>
+                            <span class="tag">APS</span>
+                            <span class="tag">SCM</span>
+                            <span class="tag">CRM</span>
+                            <span class="tag">OMS</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">✅</div>
+                        <h3>Gestion de la Qualité & Maintenance</h3>
+                        <div class="skill-tags">
+                            <span class="tag">GMAO</span>
+                            <span class="tag">AMDEC</span>
+                            <span class="tag">QHSE</span>
+                            <span class="tag">Contrôle qualité</span>
+                            <span class="tag">Pareto</span>
+                            <span class="tag">5M</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="skills-category-section">
+                <h3 class="category-title">🚀 Management & Gestion de Projets</h3>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <div class="skill-icon">📋</div>
+                        <h3>Gestion de Projets</h3>
+                        <div class="skill-tags">
+                            <span class="tag">Planification</span>
+                            <span class="tag">Jalonnement</span>
+                            <span class="tag">Coordination</span>
+                            <span class="tag">Agile / Scrum</span>
+                            <span class="tag">Cascade</span>
+                            <span class="tag">Backlog</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">🔧</div>
+                        <h3>Résolution de Problèmes</h3>
+                        <div class="skill-tags">
+                            <span class="tag">Analyse causale</span>
+                            <span class="tag">5 Pourquoi</span>
+                            <span class="tag">Ishikawa / 5M</span>
+                            <span class="tag">Pareto</span>
+                            <span class="tag">AMDEC</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">📈</div>
+                        <h3>Amélioration Continue</h3>
+                        <div class="skill-tags">
+                            <span class="tag">Kaizen</span>
+                            <span class="tag">PDCA</span>
+                            <span class="tag">5S</span>
+                            <span class="tag">SMED</span>
+                            <span class="tag">DMAIC</span>
+                            <span class="tag">Six Sigma</span>
+                            <span class="tag">Lean</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">💬</div>
+                        <h3>Outils Collaboratifs</h3>
+                        <div class="skill-tags">
+                            <span class="tag">Slack</span>
+                            <span class="tag">Notion</span>
+                            <span class="tag">Jira</span>
+                            <span class="tag">Trello</span>
+                            <span class="tag">Teams</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="skills-category-section">
+                <h3 class="category-title">🔬 Ingénierie & Optimisation</h3>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <div class="skill-icon">🏗️</div>
+                        <h3>Ingénierie Système</h3>
+                        <div class="skill-tags">
+                            <span class="tag">Ingénierie exigences</span>
+                            <span class="tag">Modélisation</span>
+                            <span class="tag">Recherche opérationnelle</span>
+                            <span class="tag">SysML</span>
+                            <span class="tag">Rhapsody</span>
+                            <span class="tag">Simulation</span>
+                            <span class="tag">Optimisation</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="skills-category-section">
+                <h3 class="category-title">💻 Data, IT & Programmation</h3>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <div class="skill-icon">📊</div>
+                        <h3>Data & Business Intelligence</h3>
+                        <div class="skill-tags">
+                            <span class="tag">SQL</span>
+                            <span class="tag">Python</span>
+                            <span class="tag">R</span>
+                            <span class="tag">Power BI</span>
+                            <span class="tag">Looker</span>
+                            <span class="tag">Spotfire</span>
+                            <span class="tag">SAP BI4</span>
+                            <span class="tag">Excel VBA</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">💻</div>
+                        <h3>Programmation & Simulation</h3>
+                        <div class="skill-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">C</span>
+                            <span class="tag">Matlab</span>
+                            <span class="tag">VBA</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">🤖</div>
+                        <h3>Intelligence Artificielle Générative</h3>
+                        <div class="skill-tags">
+                            <span class="tag">Prompt Engineering</span>
+                            <span class="tag">IA pour Supply Chain</span>
+                            <span class="tag">Automatisation</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="skills-category-section">
+                <h3 class="category-title">🌱 RSE & Développement Durable</h3>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <div class="skill-icon">🌍</div>
+                        <h3>Responsabilité Sociétale</h3>
+                        <div class="skill-tags">
+                            <span class="tag">Green Supply Chain</span>
+                            <span class="tag">Économie circulaire</span>
+                            <span class="tag">Performance énergétique</span>
+                            <span class="tag">Bilan carbone</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="certifications">
+            <h2 class="section-title">Certifications</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">🎓</div>
+                    <h3>FMIL</h3>
+                    <p style="color: var(--text-secondary); margin-top: 1rem;">Fondamentaux du Management Industriel et Logistique</p>
+                    <p style="color: var(--accent); margin-top: 0.5rem; font-weight: 700;">Agilea-Group • 2025</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">📊</div>
+                    <h3>Lean Six Sigma</h3>
+                    <p style="color: var(--text-secondary); margin-top: 1rem;">White Belt Certification</p>
+                    <p style="color: var(--accent); margin-top: 0.5rem; font-weight: 700;">Amélioration continue</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🎮</div>
+                    <h3>The Fresh Connection</h3>
+                    <p style="color: var(--text-secondary); margin-top: 1rem;">Supply Chain Business Game</p>
+                    <p style="color: var(--accent); margin-top: 0.5rem; font-weight: 700;">Inchainge</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact-section">
+            <h2 class="section-title">Contact</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem; font-size: 1.1rem;">Vous avez un projet ou une opportunité ? Contactez-moi !</p>
+            
+            <form id="contactForm" style="max-width: 600px; margin: 0 auto 3rem;">
+                <div style="margin-bottom: 1.5rem;">
+                    <input type="text" id="name" name="name" required placeholder="Votre nom *">
+                </div>
+                
+                <div style="margin-bottom: 1.5rem;">
+                    <input type="email" id="email" name="email" required placeholder="Votre email *">
+                </div>
+                
+                <div style="margin-bottom: 1.5rem;">
+                    <input type="tel" id="phone" name="phone" placeholder="Votre téléphone">
+                </div>
+                
+                <div style="margin-bottom: 1.5rem;">
+                    <input type="text" id="subject" name="subject" required placeholder="Objet *">
+                </div>
+                
+                <div style="margin-bottom: 2rem;">
+                    <textarea id="message" name="message" required rows="6" placeholder="Votre message *"></textarea>
+                </div>
+                
+                <button type="submit" class="contact-btn" style="width: 100%; justify-content: center; cursor: pointer;">
+                    📧 Envoyer le message
+                </button>
+            </form>
+            
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">Ou contactez-moi directement :</p>
+            </div>
+            
+            <div class="contact-links">
+                <a href="mailto:hamza.hamdane33@gmail.com" class="contact-btn">
+                    📧 Email
+                </a>
+                <a href="https://www.linkedin.com/in/hamza-hamdane/" target="_blank" class="contact-btn">
+                    🔗 LinkedIn
+                </a>
+                <a href="tel:+33695928758" class="contact-btn">
+                    📱 Téléphone
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <div id="modal-renault" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('renault')">&times;</span>
+            <h2>Renault Group - Ingénieur Projet Distribution Véhicules</h2>
+            <p class="modal-subtitle">Octobre 2023 – Octobre 2025 • Guyancourt, France</p>
+            <ul>
+                <li>Déploiement d'un processus de demande des services via les SI commerce, Supply Chain et fournisseur</li>
+                <li>Exploitation des données et développement de tableaux de bord de suivi via Looker, Spotfire, Excel</li>
+                <li>Mise en place d'un outil de suivi et de facturation des services</li>
+                <li>Suivi des KPIs (Taux de saturation, taux de service fournisseur, OTIF…) et l'analyse des anomalies systèmes</li>
+                <li>Animation des réunions de coordination avec les fournisseurs et les équipes de la distribution commerciale</li>
+                <li>Suivi des plans d'action et mobilisation des parties prenantes</li>
+                <li>Participation à l'évaluation du retour sur investissement (ROI) du robot STRADOT</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="modal-sovab" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('sovab')">&times;</span>
+            <h2>Renault SOVAB - Ingénieur Industrialisation</h2>
+            <p class="modal-subtitle">Mars - Août 2023 (Stage 6 mois) • Batilly, France</p>
+            <ul>
+                <li>Projet d'industrialisation d'un nouveau bâtiment de montage des véhicules utilitaires</li>
+                <li>Gestion de la nomenclature, création des gammes de montage, optimisation du temps de cycle de montage</li>
+                <li>Coordination des parties prenantes, animation des indicateurs de suivi de projet</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="modal-lesaffre" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('lesaffre')">&times;</span>
+            <h2>Lesaffre - Chargé de la Performance Énergétique</h2>
+            <p class="modal-subtitle">Avril – Juin 2021 (Stage 3 mois) • Maroc</p>
+            <ul>
+                <li>Réalisation d'un bilan énergétique des tours de refroidissement et les échangeurs à plaques</li>
+                <li>Participation à la mise en œuvre des actions correctives</li>
+                <li>Réduction des pertes énergétiques et amélioration de la fiabilité des équipements</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Generate moving logistics icons
+        const logisticsContainer = document.getElementById('logisticsBg');
+        const icons = [
+            '<svg width="80" height="80" viewBox="0 0 100 100"><g fill="currentColor"><rect x="20" y="40" width="45" height="25" rx="3"/><rect x="55" y="30" width="25" height="35" rx="3"/><circle cx="35" cy="75" r="8"/><circle cx="70" cy="75" r="8"/><path d="M65,45 L75,45 L75,55 L65,55 Z"/></g></svg>',
+            '<svg width="80" height="80" viewBox="0 0 100 100"><g fill="currentColor"><rect x="30" y="30" width="40" height="40" rx="2"/><line x1="30" y1="50" x2="70" y2="50" stroke="currentColor" stroke-width="2"/><line x1="50" y1="30" x2="50" y2="70" stroke="currentColor" stroke-width="2"/></g></svg>',
+            '<svg width="80" height="80" viewBox="0 0 100 100"><g fill="currentColor"><path d="M50,20 L20,40 L20,80 L80,80 L80,40 Z"/><rect x="35" y="50" width="10" height="15"/><rect x="55" y="50" width="10" height="15"/><rect x="35" y="70" width="10" height="10"/><rect x="55" y="70" width="10" height="10"/></g></svg>',
+            '<svg width="80" height="80" viewBox="0 0 100 100"><g fill="currentColor"><rect x="25" y="35" width="50" height="30" rx="2"/><line x1="25" y1="50" x2="75" y2="50" stroke="currentColor" stroke-width="2"/><line x1="50" y1="35" x2="50" y2="65" stroke="currentColor" stroke-width="2"/><rect x="30" y="65" width="8" height="3"/><rect x="62" y="65" width="8" height="3"/></g></svg>',
+            '<svg width="80" height="80" viewBox="0 0 100 100"><g fill="currentColor"><rect x="40" y="30" width="15" height="30"/><rect x="35" y="55" width="25" height="10"/><circle cx="42" cy="70" r="5"/><circle cx="58" cy="70" r="5"/><rect x="55" y="20" width="3" height="40"/></g></svg>',
+            '<svg width="80" height="80" viewBox="0 0 100 100"><g fill="currentColor"><rect x="30" y="50" width="10" height="30"/><rect x="45" y="35" width="10" height="45"/><rect x="60" y="45" width="10" height="35"/></g></svg>'
+        ];
+
+        for (let i = 0; i < 6; i++) {
+            const iconDiv = document.createElement('div');
+            iconDiv.className = 'supply-icon';
+            iconDiv.style.color = i % 2 === 0 ? '#d4a574' : '#60a5fa';
+            iconDiv.innerHTML = icons[i];
+            logisticsContainer.appendChild(iconDiv);
+        }
+
+        // Generate particle network
+        const particleNetwork = document.getElementById('particleNetwork');
+        for (let i = 0; i < 20; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'network-dot';
+            dot.style.left = Math.random() * 100 + '%';
+            dot.style.top = Math.random() * 100 + '%';
+            dot.style.animationDelay = Math.random() * 3 + 's';
+            particleNetwork.appendChild(dot);
+        }
+
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Add fade-in class to elements
+        document.querySelectorAll('.stat-card, .timeline-item, .skill-card, .diverse-card').forEach(el => {
+            el.classList.add('fade-in-up');
+            observer.observe(el);
+        });
+
+        // Counter animation
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = '+' + target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = '+' + Math.floor(current);
+                }
+            }, 30);
+        }
+
+        // Trigger counter when visible
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target.querySelector('.counter');
+                    if (counter && !counter.classList.contains('counted')) {
+                        counter.classList.add('counted');
+                        animateCounter(counter, 2);
+                    }
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.stat-card').forEach(card => {
+            statsObserver.observe(card);
+        });
+
+        // Parallax effect on mouse move
+        document.addEventListener('mousemove', (e) => {
+            const cards = document.querySelectorAll('.skill-card, .stat-card');
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                if (x >= 0 && x <= rect.width && y >= 0 && y <= rect.height) {
+                    const xPercent = (x / rect.width - 0.5) * 10;
+                    const yPercent = (y / rect.height - 0.5) * 10;
+                    card.style.transform = `perspective(1000px) rotateY(${xPercent}deg) rotateX(${-yPercent}deg) translateZ(10px)`;
+                }
+            });
+        });
+
+        // Reset card transform on mouse leave
+        document.querySelectorAll('.skill-card, .stat-card').forEach(card => {
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+            });
+        });
+
+        // Modal functions
+        function openModal(id) {
+            document.getElementById('modal-' + id).classList.add('active');
+        }
+
+        function closeModal(id) {
+            document.getElementById('modal-' + id).classList.remove('active');
+        }
+
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            const mailtoLink = `mailto:hamza.hamdane33@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+                `Nom: ${name}\nEmail: ${email}\nTéléphone: ${phone || 'Non renseigné'}\n\nMessage:\n${message}`
+            )}`;
+            
+            window.location.href = mailtoLink;
+            
+            setTimeout(() => {
+                this.reset();
+                alert('Votre client email va s\'ouvrir. Merci de votre message !');
+            }, 100);
+        });
+    </script>
+</body>
+</html>
